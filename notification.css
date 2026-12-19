@@ -1,0 +1,347 @@
+/* ==========================================================================
+   Notification library — standalone defaults
+   Override any --notification-* property in your project to customize it.
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --notification-bg: #fff;
+  --notification-text: #222;
+  --notification-border: #ddd;
+  --notification-accent: #4c5fcb;
+  --notification-accent-hover: #3d4eaf;
+  --notification-success: #0f9f6e;
+  --notification-error: #cf0000;
+  --notification-warning: #d97706;
+  --notification-progress-track: rgb(0 0 0 / 12%);
+  --notification-focus-ring: #4c5fcb;
+
+  /* Typography */
+  --notification-font: system-ui, sans-serif;
+  --notification-font-size: 0.9rem;
+  --notification-close-font-size: 1.4rem;
+  --notification-font-weight: 600;
+  --notification-line-height: 1.5;
+
+  /* Spacing */
+  --notification-space-1: 0.25rem;
+  --notification-space-2: 0.5rem;
+  --notification-space-3: 0.75rem;
+  --notification-space-4: 1rem;
+  --notification-container-gap: 0.5rem;
+  --notification-container-offset: 1rem;
+
+  /* Shape and shadow */
+  --notification-radius: 0.875rem;
+  --notification-action-radius: 999px;
+  --notification-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+
+  /* Layout */
+  --notification-container-width: 24rem;
+  --notification-min-width: 18.75rem;
+  --notification-z-index: 9999;
+  --notification-progress-height: 4px;
+
+  /* Motion */
+  --notification-duration: 0.3s;
+  --notification-easing: ease;
+}
+
+/* Container */
+
+#notification-container {
+  position: fixed;
+  right: var(--notification-container-offset);
+  bottom: var(--notification-container-offset);
+  z-index: var(--notification-z-index);
+
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--notification-container-gap);
+
+  width: min(
+    calc(100% - 2 * var(--notification-container-offset)),
+    var(--notification-container-width)
+  );
+}
+
+/* Notification */
+
+.notification {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  min-width: min(var(--notification-min-width), 100%);
+  margin: 0;
+  padding: var(--notification-space-4);
+  padding-top: calc(
+    var(--notification-space-4) + var(--notification-progress-height)
+  );
+
+  color: var(--notification-text);
+  font-family: var(--notification-font);
+  font-size: var(--notification-font-size);
+  line-height: var(--notification-line-height);
+
+  background: var(--notification-bg);
+  border: 1px solid var(--notification-border);
+  border-radius: var(--notification-radius);
+  box-shadow: var(--notification-shadow);
+
+  cursor: pointer;
+  animation: notification-slide-in
+    var(--notification-duration)
+    var(--notification-easing);
+}
+
+.notification-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--notification-space-3);
+  margin-bottom: var(--notification-space-2);
+}
+
+.notification-message {
+  overflow-wrap: anywhere;
+  padding-block: var(--notification-space-2) var(--notification-space-1);
+}
+
+/* Close button */
+
+.notification .close-btn {
+  flex: 0 0 auto;
+  padding: 0;
+
+  color: inherit;
+  font: inherit;
+  font-size: var(--notification-close-font-size);
+  line-height: 1;
+
+  background: transparent;
+  border: 0;
+  opacity: 0.8;
+  cursor: pointer;
+  transition: opacity var(--notification-duration) var(--notification-easing);
+}
+
+.notification .close-btn:hover,
+.notification .close-btn:focus-visible {
+  opacity: 1;
+}
+
+/* Optional action button */
+
+.notification-actions {
+  display: flex;
+  margin-bottom: var(--notification-space-2);
+}
+
+.notification-action {
+  padding: var(--notification-space-1) var(--notification-space-3);
+
+  color: var(--notification-bg);
+  font: inherit;
+  font-weight: var(--notification-font-weight);
+
+  background: var(--notification-accent);
+  border: 0;
+  border-radius: var(--notification-action-radius);
+  cursor: pointer;
+  transition:
+    background-color var(--notification-duration) var(--notification-easing),
+    opacity var(--notification-duration) var(--notification-easing);
+}
+
+.notification-action:hover {
+  background: var(--notification-accent-hover);
+}
+
+.notification-action:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.notification .close-btn:focus-visible,
+.notification-action:focus-visible {
+  outline: 2px solid var(--notification-focus-ring);
+  outline-offset: var(--notification-space-1);
+}
+
+/* Progress bar */
+
+.notification .progress-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+
+  width: 100%;
+  height: var(--notification-progress-height);
+  margin: 0;
+
+  background: var(--notification-progress-track);
+  border-radius: 0;
+}
+
+.progress-indicator {
+  width: 100%;
+  height: 100%;
+
+  background: var(--notification-accent);
+  border-radius: inherit;
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Notification types */
+
+.notification.default {
+  background: var(--notification-bg);
+  border-color: var(--notification-border);
+}
+
+.notification.default .progress-indicator {
+  background: var(--notification-accent);
+}
+
+.notification.success {
+  border-color: var(--notification-success);
+}
+
+.notification.success .progress-indicator {
+  background: var(--notification-success);
+}
+
+.notification.error {
+  border-color: var(--notification-error);
+}
+
+.notification.error .progress-indicator {
+  background: var(--notification-error);
+}
+
+.notification.warning {
+  border-color: var(--notification-warning);
+}
+
+.notification.warning .progress-indicator {
+  background: var(--notification-warning);
+}
+
+/* Removing state */
+
+.notification.removing {
+  animation: notification-slide-out
+    var(--notification-duration)
+    var(--notification-easing)
+    forwards;
+}
+
+/* Progress animation, started by the JavaScript module */
+
+@keyframes notification-shrink {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Desktop entrance and exit */
+
+@keyframes notification-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes notification-slide-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Mobile placement and entrance from above */
+
+@media (max-width: 768px) {
+  #notification-container {
+    top: var(--notification-container-offset);
+    right: var(--notification-container-offset);
+    bottom: auto;
+    left: var(--notification-container-offset);
+    width: auto;
+  }
+
+  .notification {
+    min-width: 0;
+    animation-name: notification-slide-down;
+  }
+
+  .notification.removing {
+    animation-name: notification-slide-up;
+  }
+}
+
+@keyframes notification-slide-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes notification-slide-up {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+/* Smaller mobile screens */
+
+@media (max-width: 480px) {
+  :root {
+    --notification-container-offset: 0.5rem;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .notification,
+  .notification.removing {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+
+  .notification .close-btn,
+  .notification-action {
+    transition: none;
+  }
+}
